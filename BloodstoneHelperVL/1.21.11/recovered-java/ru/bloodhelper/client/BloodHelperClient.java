@@ -64,7 +64,6 @@ import ru.bloodhelper.client.modules.InventoryProfiles;
 import ru.bloodhelper.client.modules.InventorySearch;
 import ru.bloodhelper.client.modules.LegendarySoundVolume;
 import ru.bloodhelper.client.modules.LocalMusicScreen;
-import ru.bloodhelper.client.modules.LunarNameTags;
 import ru.bloodhelper.client.modules.MediaSourceScreen;
 import ru.bloodhelper.client.modules.MusicPlayerScreen;
 import ru.bloodhelper.client.modules.MusicSearchScreen;
@@ -107,7 +106,6 @@ implements ClientModInitializer {
         RemoteModulePolicy.initialize();
         TierLookupCommand.register();
         ClientDistribution.initialize();
-        LunarNameTags.register();
         AssistantService.get().initialize(FabricLoader.getInstance().getConfigDir());
         OptimizerModule.settingsChanged();
         LegendarySoundVolume.settingsChanged();

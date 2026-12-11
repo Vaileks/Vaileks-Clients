@@ -10,7 +10,7 @@ import pyz1k.Pyz1k;
 public final class ProgressSmoke {
  static int ticks;static boolean created;static int waiting;
  public static void start(){
-  ClientLifecycleEvents.CLIENT_STARTED.register(mc->{try{if(!Boolean.getBoolean("pyz1k.hudOnly"))MixinEnvironment.getCurrentEnvironment().audit();else {mc.options.renderDistance().set(3);mc.options.simulationDistance().set(3);}if(Pyz1k.getInstance().getModuleManager().getModules().size()!=34)throw new AssertionError("module registry");}catch(Throwable t){fail(t);}});
+  ClientLifecycleEvents.CLIENT_STARTED.register(mc->{try{if(!Boolean.getBoolean("pyz1k.hudOnly"))MixinEnvironment.getCurrentEnvironment().audit();else {mc.options.renderDistance().set(3);mc.options.simulationDistance().set(3);}if(Pyz1k.getInstance().getModuleManager().getModules().size()!=33)throw new AssertionError("module registry");}catch(Throwable t){fail(t);}});
   ClientTickEvents.END_CLIENT_TICK.register(mc->{try{
    if(mc.gui.overlay()!=null)return;
    if(mc.player==null){if(++waiting==20)CreateWorldScreen.openFresh(mc,()->{});if(!created&&mc.gui.screen() instanceof CreateWorldScreen screen){created=true;var ui=screen.getUiState();ui.setName("Pyz1k progress smoke");ui.setSeed("1");ui.setGenerateStructures(false);var preset=ui.getSettings().worldgenLoadContext().lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT);ui.setWorldType(new WorldCreationUiState.WorldTypeEntry(preset));ui.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);var create=screen.getClass().getDeclaredMethod("onCreate");create.setAccessible(true);create.invoke(screen);}if(waiting>1200)throw new AssertionError("World creation timeout");return;}

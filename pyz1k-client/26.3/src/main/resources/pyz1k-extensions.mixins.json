@@ -6,7 +6,6 @@
     "ModulesMixin",
     "InterfaceMixin",
     "ClientMixin",
-    "NamesMixin",
     "SkinsMixin",
     "WelcomeMixin",
     "ItemCooldownEntryAccessor",

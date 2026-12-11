@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "pyz1k",
-  "version": "1.6.1-vaileks",
+  "version": "1.6.2-vaileks",
   "name": "pyz1k-client",
-  "description": "pyz1k-client с дополнениями Vaileks: ItemSkin, BetterNameVisibility, BloodSwordCooldown и настройками HUD.",
+  "description": "pyz1k-client с дополнениями Vaileks: ItemSkin, BloodSwordCooldown и настройками HUD.",
   "authors": [
     "Yz1kk (based Divine)",
     "Vaileks"

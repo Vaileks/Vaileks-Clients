@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.17.21' }
-version='1.6.1-vaileks'
+version='1.6.2-vaileks'
 group='dev.vaileks'
 base { archivesName='pyz1k-client' }
 tasks.named('jar') { archiveFileName='pyz1k-client.jar' }

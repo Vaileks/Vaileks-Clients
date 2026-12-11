@@ -1,5 +1,5 @@
 plugins { id 'fabric-loom' version '1.14.10' }
-version = '1.6.0-vaileks'
+version = '1.6.2-vaileks'
 group = 'dev.vaileks'
 base { archivesName = 'pyz1k-additions' }
 repositories { mavenCentral() }

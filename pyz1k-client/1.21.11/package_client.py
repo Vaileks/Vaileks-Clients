@@ -6,7 +6,7 @@ import json
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.6.0-vaileks'
+VERSION = '1.6.2-vaileks'
 BASE_SHA256 = 'ab637a8e0378baebfcc9d68d4d4e211e3504aa16d0728372757aa244253ee063'
 base = ROOT / 'libs/pyz1k-base.jar'
 additions = ROOT / f'build/libs/pyz1k-additions-{VERSION}.jar'
@@ -25,7 +25,7 @@ with zipfile.ZipFile(base) as original, zipfile.ZipFile(additions) as extra:
     metadata['version'] = VERSION
     metadata['name'] = 'pyz1k-client'
     metadata['description'] = ('Pyz1k с дополнениями Vaileks: '
-                               'ItemSkin, BetterNameVisibility, BloodSwordCooldown.')
+                               'ItemSkin, BloodSwordCooldown.')
     metadata['authors'] = list(dict.fromkeys(metadata.get('authors', []) + ['Vaileks']))
     metadata.setdefault('entrypoints', {}).setdefault('client', []).append('pyz1k.extensions.ExtensionClient')
     metadata.setdefault('mixins', []).extend(['pyz1k-extensions.mixins.json','pyz1k-pvp.mixins.json'])

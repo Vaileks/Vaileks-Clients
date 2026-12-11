@@ -63,7 +63,7 @@ public final class ExtensionLogicTest {
         check(!new InventorySearchQuery("").matches("Sword","minecraft:diamond_sword"),"empty search selects nothing");
         check(!new InventorySearchQuery("diamond bow").matches("Sword","minecraft:diamond_sword"),"all search words required");
         check(InventorySearchQuery.armor("minecraft:diamond_chestplate")&&!InventorySearchQuery.armor("minecraft:carved_pumpkin")&&!InventorySearchQuery.armor("minecraft:elytra"),"armor excludes wearable nonarmor");
-        check(FunctionDescriptions.all().size()==42&&FunctionDescriptions.all().stream().allMatch(e->e.text().length()>150),"complete detailed function explanations");
+        check(FunctionDescriptions.all().size()==41&&FunctionDescriptions.all().stream().allMatch(e->e.text().length()>150),"complete detailed function explanations");
         for(String name:List.of("Tukisg","Trard","DarkCake","darkcake"))check(WelcomeOverlay.matches(name),"targeted greeting "+name);
         check(!WelcomeOverlay.matches("Vaileks")&&!WelcomeOverlay.matches("DarkCake2")&&!WelcomeOverlay.matches(null),"greeting exact allowlist only");
         for(String material:List.of("diamond_sword","netherite_sword","bow","crossbow","totem_of_undying","mace")){

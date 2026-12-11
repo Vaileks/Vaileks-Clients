@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bloodhelper",
-  "version": "1.3.8",
+  "version": "1.3.9",
   "name": "BloodstoneHelperVL",
   "description": "Visual client: customizable HUD, effects, Liquid Glass, movable armor and item widgets, death recap, chat tools and Windows music integration for Minecraft 26.3.\nDiscord: https://discord.gg/9kE6HNJEnZ",
   "authors": [

@@ -18,16 +18,17 @@ public final class SmokeClient implements ClientModInitializer {
     private boolean packRequested;
     @Override public void onInitializeClient(){
         if(!Boolean.getBoolean("pyz1k.smoke"))return;
+        if(Boolean.getBoolean("pyz1k.noNamesOnly")){NamesRemovalSmoke.start();return;}
         if(Boolean.getBoolean("pyz1k.progressOnly")){ProgressSmoke.start();return;}
         ClientLifecycleEvents.CLIENT_STARTED.register(mc->{
             MixinEnvironment.getCurrentEnvironment().audit();
             pyz1k.extensions.pvp.IntegratedSmoke.idle();
             int count=Pyz1k.getInstance().getModuleManager().getModules().size();
-            if(count!=34)throw new AssertionError("Expected 34 modules, got "+count);
+            if(count!=33)throw new AssertionError("Expected 33 modules, got "+count);
             for(var module:Pyz1k.getInstance().getModuleManager().getModules()){
                 if(module.getName().equals("LegList")||module.getName().equals("LegAlerts")||module.getName().equals("LootGlow"))throw new AssertionError("Removed module registered");
             }
-            System.out.println("PYZ1K_SMOKE: mixin audit passed, 34 modules registered");
+            System.out.println("PYZ1K_SMOKE: mixin audit passed, 33 modules registered");
             mc.execute(()->{
                 net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.openFresh(mc,()->{});
                 if (!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen screen)) throw new AssertionError("No create-world screen");
@@ -145,14 +146,14 @@ public final class SmokeClient implements ClientModInitializer {
                     SkinCatalog.deletePreset("Smoke test");
                     boolean before=mc.gui.hud.isHidden();ScreenshotMode.toggle();if(!mc.gui.hud.isHidden()||!ScreenshotMode.active())throw new AssertionError("Screenshot mode failed");ScreenshotMode.toggle();if(mc.gui.hud.isHidden()!=before)throw new AssertionError("Screenshot mode restore failed");
                     ServerProfiles.automatic(false);ServerProfiles.switchServer("");ExtensionConfig.get().serverProfiles.removeAll(java.util.List.of("smoke-a.invalid","smoke-b.invalid","smoke-c.invalid"));
-                    boolean oldLoot=FeatureModules.skins.isEnable(),oldNames=FeatureModules.names.isEnable();
+                    boolean oldLoot=FeatureModules.skins.isEnable(),oldNames=FeatureModules.durability.isEnable();
                     ServerProfiles.automatic(true);ServerProfiles.switchServer("smoke-a.invalid");FeatureModules.skins.setEnable(!oldLoot);ServerProfiles.save();
                     ServerProfiles.switchServer("smoke-b.invalid");if(FeatureModules.skins.isEnable()!=oldLoot)throw new AssertionError("Global baseline not restored for new server");
-                    FeatureModules.names.setEnable(!oldNames);ServerProfiles.switchServer("smoke-a.invalid");
-                    if(FeatureModules.skins.isEnable()==oldLoot||FeatureModules.names.isEnable()!=oldNames)throw new AssertionError("Server profile isolation failed");
-                    ServerProfiles.switchServer("");FeatureModules.names.setEnable(!oldNames);
-                    ServerProfiles.switchServer("smoke-c.invalid");if(FeatureModules.names.isEnable()==oldNames)throw new AssertionError("Global edits outside server lost");
-                    ServerProfiles.switchServer("");FeatureModules.names.setEnable(oldNames);
+                    FeatureModules.durability.setEnable(!oldNames);ServerProfiles.switchServer("smoke-a.invalid");
+                    if(FeatureModules.skins.isEnable()==oldLoot||FeatureModules.durability.isEnable()!=oldNames)throw new AssertionError("Server profile isolation failed");
+                    ServerProfiles.switchServer("");FeatureModules.durability.setEnable(!oldNames);
+                    ServerProfiles.switchServer("smoke-c.invalid");if(FeatureModules.durability.isEnable()==oldNames)throw new AssertionError("Global edits outside server lost");
+                    ServerProfiles.switchServer("");FeatureModules.durability.setEnable(oldNames);
                     ServerProfiles.automatic(false);ServerProfiles.switchServer("");
                     System.out.println("PYZ1K_SMOKE: favorite/preset round trip, screenshot state and two-server profile isolation passed");
                     FeatureModules.oldMirror.setEnable(true);
@@ -173,25 +174,7 @@ public final class SmokeClient implements ClientModInitializer {
         actor.setId(-100);actor.setPos(mc.player.getX(),mc.player.getY(),mc.player.getZ()+4);
         actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
         mc.level.addEntity(actor);mc.player.setYRot(0);mc.player.setXRot(0);
-        FeatureModules.names.setEnable(true);
-        net.minecraft.client.renderer.entity.EntityRenderer renderer=mc.getEntityRenderDispatcher().getRenderer(actor);
-        var state=(net.minecraft.client.renderer.entity.state.AvatarRenderState)renderer.createRenderState(actor,0f);
-        if(state.nameTag==null||!state.nameTag.getString().contains("Pyz1kPreview"))throw new AssertionError("Name extraction failed");
-        Object[] mode={null};
-        var queue=(net.minecraft.client.renderer.SubmitNodeCollector)Proxy.newProxyInstance(getClass().getClassLoader(),new Class[]{net.minecraft.client.renderer.SubmitNodeCollector.class},(proxy,method,args)->{
-            if(method.getName().equals("submitText"))mode[0]=args[5];
-            return method.getReturnType().isInstance(proxy)?proxy:null;
-        });
-        var draw=net.minecraft.client.renderer.entity.EntityRenderer.class.getDeclaredMethod("submitNameDisplay",net.minecraft.client.renderer.entity.state.EntityRenderState.class,com.mojang.blaze3d.vertex.PoseStack.class,net.minecraft.client.renderer.SubmitNodeCollector.class,net.minecraft.client.renderer.state.level.CameraRenderState.class,int.class);
-        draw.setAccessible(true);
-        var camera=new net.minecraft.client.renderer.state.level.CameraRenderState();
-        FeatureModules.names.throughWalls.setValue(true);
-        draw.invoke(renderer,state,new com.mojang.blaze3d.vertex.PoseStack(),queue,camera,0);
-        if(mode[0]!=net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH)throw new AssertionError("Names through walls not submitted");
-        mode[0]=null;FeatureModules.names.throughWalls.setValue(false);
-        draw.invoke(renderer,state,new com.mojang.blaze3d.vertex.PoseStack(),queue,camera,0);
-        if(mode[0]!=net.minecraft.client.gui.Font.DisplayMode.NORMAL)throw new AssertionError("Normal name depth failed");
-        FeatureModules.names.throughWalls.setValue(true);
+        if(Pyz1k.getInstance().getModuleManager().getModules().stream().anyMatch(m->m.getName().equals("BetterNameVisibility")))throw new AssertionError("Removed name module registered");
         FeatureModules.skins.setEnable(true);
         var held=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
         var local=SkinCatalog.displayCopy(held,net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND,mc.player);

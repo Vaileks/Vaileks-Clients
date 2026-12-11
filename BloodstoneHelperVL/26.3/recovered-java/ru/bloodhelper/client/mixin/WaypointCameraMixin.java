@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ru.bloodhelper.client.hud.WorldWaypoints;
-import ru.bloodhelper.client.modules.LunarNameTags;
 
 @Mixin(value={GameRenderer.class})
 public abstract class WaypointCameraMixin {
@@ -20,7 +19,6 @@ public abstract class WaypointCameraMixin {
 
     @Inject(method={"extractCamera"}, at={@At(value="HEAD")})
     private void bloodhelper$beginNames(CallbackInfo ci) {
-        LunarNameTags.beginFrame();
     }
 
     @Inject(method={"extractCamera"}, at={@At(value="TAIL")})

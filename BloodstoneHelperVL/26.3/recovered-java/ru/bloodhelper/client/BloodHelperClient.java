@@ -64,7 +64,6 @@ import ru.bloodhelper.client.modules.InventoryProfiles;
 import ru.bloodhelper.client.modules.InventorySearch;
 import ru.bloodhelper.client.modules.LegendarySoundVolume;
 import ru.bloodhelper.client.modules.LocalMusicScreen;
-import ru.bloodhelper.client.modules.LunarNameTags;
 import ru.bloodhelper.client.modules.MediaSourceScreen;
 import ru.bloodhelper.client.modules.MusicPlayerScreen;
 import ru.bloodhelper.client.modules.MusicSearchScreen;
@@ -112,7 +111,6 @@ implements ClientModInitializer {
         BloodstoneResourcePack.initialize(FabricLoader.getInstance().getGameDir());
         BloodstonePackNotice.initialize(BloodHelperClient.config().resourcePack.enabled);
         ClientDistribution.initialize();
-        LunarNameTags.register();
         UiLanguage.register();
         KeyMapping.Category category = KeyMapping.Category.register((Identifier)Identifier.fromNamespaceAndPath((String)MOD_ID, (String)"main"));
         menu = KeyMappingHelper.registerKeyMapping((KeyMapping)new KeyMapping(ClientDistribution.menuBindingId(), InputConstants.Type.KEYBOARD, ClientDistribution.defaultMenuKey(), category));

@@ -12,7 +12,6 @@ public final class FeatureModules {
     private FeatureModules() {}
     public static LootGloow loot;
     public static OldMirrorSword oldMirror;
-    public static BetterNames names;
     public static Skins skins;
     public static Durability durability;
     public static BloodSwordCooldown blood;
@@ -20,9 +19,9 @@ public final class FeatureModules {
 
     public static void register(List<Module> modules) {
         loot = new LootGloow(); oldMirror = new OldMirrorSword();
-        names = new BetterNames(); skins = new Skins();
+        skins = new Skins();
         durability=new Durability();blood=new BloodSwordCooldown();blast=new BlastIndicator();
-        modules.addAll(List.of(loot, oldMirror, names, skins, new Extras(), durability, new Screenshot(),blood,blast,new Playtime(),new Advancements()));
+        modules.addAll(List.of(loot, oldMirror, skins, new Extras(), durability, new Screenshot(),blood,blast,new Playtime(),new Advancements()));
         pyz1k.extensions.pvp.PvpModules.register(modules);
         pyz1k.module.impl.visuals.Interface.registerExternalHudElement(ExtensionClient.BLOOD_HUD);
         pyz1k.module.impl.visuals.Interface.registerExternalHudElement(ExtensionClient.BLAST_HUD);
@@ -44,14 +43,6 @@ public final class FeatureModules {
     @ModuleInfo(name="OldMirrorSword", desc="Старая текстура Зеркального Меча и его копий", category=Category.VISUALS)
     public static final class OldMirrorSword extends Module {}
 
-    @ModuleInfo(name="BetterNameVisibility", desc="Читаемые ники, в том числе сквозь стены", category=Category.VISUALS)
-    public static final class BetterNames extends Module {
-        public final BooleanSetting throughWalls=registerSetting(new BooleanSetting("Сквозь стены",true));
-        public final BooleanSetting background=registerSetting(new BooleanSetting("Фон",true));
-        public final SliderSetting scale=registerSetting(new SliderSetting("Размер",1.15f,0.75f,2,0.05f));
-        public final SliderSetting distance=registerSetting(new SliderSetting("Дистанция",64,8,128,4));
-        public final ColorSetting color=registerSetting(new ColorSetting("Цвет текста",0xfff4f4f8));
-    }
     @ModuleInfo(name="ItemSkins", desc="Локальные скины из активного серверного ресурспака", category=Category.VISUALS)
     public static final class Skins extends Module {
         public final BooleanSetting inventory=registerSetting(new BooleanSetting("В инвентаре",true));

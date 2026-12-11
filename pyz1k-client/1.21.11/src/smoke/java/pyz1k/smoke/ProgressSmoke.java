@@ -10,7 +10,7 @@ import pyz1k.Pyz1k;
 public final class ProgressSmoke {
  static int ticks;static boolean created;static int waiting;
  public static void start(){
-  ClientLifecycleEvents.CLIENT_STARTED.register(mc->{try{MixinEnvironment.getCurrentEnvironment().audit();if(Pyz1k.getInstance().getModuleManager().getModules().size()!=34)throw new AssertionError("module registry");}catch(Throwable t){fail(t);}});
+  ClientLifecycleEvents.CLIENT_STARTED.register(mc->{try{MixinEnvironment.getCurrentEnvironment().audit();if(Pyz1k.getInstance().getModuleManager().getModules().size()!=33)throw new AssertionError("module registry");}catch(Throwable t){fail(t);}});
   ClientTickEvents.END_CLIENT_TICK.register(mc->{try{
    if(mc.getOverlay()!=null)return;
    if(mc.player==null){if(++waiting==20)CreateWorldScreen.show(mc,()->{});if(!created&&mc.currentScreen instanceof CreateWorldScreen screen){created=true;var ui=screen.getWorldCreator();ui.setWorldName("Pyz1k progress smoke");ui.setSeed("1");ui.setGenerateStructures(false);ui.setGameMode(WorldCreator.Mode.CREATIVE);ui.setWorldType(ui.getNormalWorldTypes().stream().filter(t->t.toString().contains("flat")).findFirst().orElseThrow());var create=screen.getClass().getDeclaredMethod("method_2736");create.setAccessible(true);create.invoke(screen);}if(waiting>1200)throw new AssertionError("World creation timeout");return;}

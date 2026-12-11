@@ -17,16 +17,17 @@ public final class SmokeClient implements ClientModInitializer {
     private boolean packReady;
     @Override public void onInitializeClient(){
         if(!Boolean.getBoolean("pyz1k.smoke"))return;
+        if(Boolean.getBoolean("pyz1k.noNamesOnly")){NamesRemovalSmoke.start();return;}
         if(Boolean.getBoolean("pyz1k.progressOnly")){ProgressSmoke.start();return;}
         ClientLifecycleEvents.CLIENT_STARTED.register(mc->{
             MixinEnvironment.getCurrentEnvironment().audit();
             pyz1k.extensions.pvp.IntegratedSmoke.idle();
             int count=Pyz1k.getInstance().getModuleManager().getModules().size();
-            if(count!=34)throw new AssertionError("Expected 34 modules, got "+count);
+            if(count!=33)throw new AssertionError("Expected 33 modules, got "+count);
             for(var module:Pyz1k.getInstance().getModuleManager().getModules()){
                 if(module.getName().equals("LegList")||module.getName().equals("LegAlerts")||module.getName().equals("LootGlow"))throw new AssertionError("Removed module registered");
             }
-            System.out.println("PYZ1K_SMOKE: mixin audit passed, 34 modules registered");
+            System.out.println("PYZ1K_SMOKE: mixin audit passed, 33 modules registered");
             String fixture=System.getProperty("pyz1k.testPack");
             if(fixture!=null){
                 var id=java.util.UUID.fromString("a0000000-0000-4000-8000-000000000001");
@@ -58,14 +59,14 @@ public final class SmokeClient implements ClientModInitializer {
                     SkinCatalog.deletePreset("Smoke test");
                     boolean before=mc.options.hudHidden;ScreenshotMode.toggle();if(!mc.options.hudHidden||!ScreenshotMode.active())throw new AssertionError("Screenshot mode failed");ScreenshotMode.toggle();if(mc.options.hudHidden!=before)throw new AssertionError("Screenshot mode restore failed");
                     ServerProfiles.automatic(false);ServerProfiles.switchServer("");ExtensionConfig.get().serverProfiles.removeAll(java.util.List.of("smoke-a.invalid","smoke-b.invalid","smoke-c.invalid"));
-                    boolean oldLoot=FeatureModules.skins.isEnable(),oldNames=FeatureModules.names.isEnable();
+                    boolean oldLoot=FeatureModules.skins.isEnable(),oldNames=FeatureModules.durability.isEnable();
                     ServerProfiles.automatic(true);ServerProfiles.switchServer("smoke-a.invalid");FeatureModules.skins.setEnable(!oldLoot);ServerProfiles.save();
                     ServerProfiles.switchServer("smoke-b.invalid");if(FeatureModules.skins.isEnable()!=oldLoot)throw new AssertionError("Global baseline not restored for new server");
-                    FeatureModules.names.setEnable(!oldNames);ServerProfiles.switchServer("smoke-a.invalid");
-                    if(FeatureModules.skins.isEnable()==oldLoot||FeatureModules.names.isEnable()!=oldNames)throw new AssertionError("Server profile isolation failed");
-                    ServerProfiles.switchServer("");FeatureModules.names.setEnable(!oldNames);
-                    ServerProfiles.switchServer("smoke-c.invalid");if(FeatureModules.names.isEnable()==oldNames)throw new AssertionError("Global edits outside server lost");
-                    ServerProfiles.switchServer("");FeatureModules.names.setEnable(oldNames);
+                    FeatureModules.durability.setEnable(!oldNames);ServerProfiles.switchServer("smoke-a.invalid");
+                    if(FeatureModules.skins.isEnable()==oldLoot||FeatureModules.durability.isEnable()!=oldNames)throw new AssertionError("Server profile isolation failed");
+                    ServerProfiles.switchServer("");FeatureModules.durability.setEnable(!oldNames);
+                    ServerProfiles.switchServer("smoke-c.invalid");if(FeatureModules.durability.isEnable()==oldNames)throw new AssertionError("Global edits outside server lost");
+                    ServerProfiles.switchServer("");FeatureModules.durability.setEnable(oldNames);
                     ServerProfiles.automatic(false);ServerProfiles.switchServer("");
                     System.out.println("PYZ1K_SMOKE: favorite/preset round trip, screenshot state and two-server profile isolation passed");
                     FeatureModules.oldMirror.setEnable(true);

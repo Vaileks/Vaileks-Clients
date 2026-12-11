@@ -199,7 +199,7 @@ public final class ClientConfig {
     }
 
     public boolean betterNameVisibilityEnabled() {
-        return this.serverAllowsModule("betterNameVisibility") && this.betterNameVisibility.enabled;
+        return false; // Legacy config field is retained for deserialization only.
     }
 
     public boolean legendaryVisualsEnabled() {
